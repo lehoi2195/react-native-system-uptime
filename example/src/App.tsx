@@ -1,12 +1,16 @@
 import { Text, View, StyleSheet } from 'react-native';
-import { multiply } from 'react-native-system-uptime';
-
-const result = multiply(3, 7);
+import { getUptimeMs, getUptimeUs } from 'react-native-system-uptime';
 
 export default function App() {
   return (
     <View style={styles.container}>
-      <Text>Result: {result}</Text>
+      <Text>Welcome to React Native System Uptime Module!</Text>
+
+      <Text>Uptime (ms): {getUptimeMs()}</Text>
+      <Text>Uptime (us): {getUptimeUs()}</Text>
+      <Text>
+        Last reboot: {new Date(Date.now() - getUptimeMs()).toString()}
+      </Text>
     </View>
   );
 }

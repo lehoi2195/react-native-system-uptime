@@ -1,25 +1,61 @@
 # react-native-system-uptime
-
-get time since the last time the device restartedsince the last time the device restarted
+A React Native TurboModule to get system uptime on iOS and Android devices. Get time since the device last restarted (system uptime).
+Provides methods to retrieve the time since the last restart in milliseconds and microseconds.
 
 ## Installation
 
+Required RCTNewArchEnabled
 
 ```sh
-npm install react-native-system-uptime
+yarn add react-native-system-uptime
 ```
 
 
 ## Usage
 
+```ts
+import { getUptimeMs, getUptimeUs } from 'react-native-system-uptime';
 
-```js
-import { multiply } from 'react-native-system-uptime';
+const uptimeMs = getUptimeMs();
+const uptimeUs = getUptimeUs();
 
-// ...
-
-const result = multiply(3, 7);
+console.log({ uptimeMs, uptimeUs });
 ```
+
+With React state:
+
+```tsx
+import * as React from 'react';
+import { Text } from 'react-native';
+import { getUptimeMs } from 'react-native-system-uptime';
+
+export function UptimeLabel() {
+	const [uptimeMs, setUptimeMs] = React.useState(() => getUptimeMs());
+
+	React.useEffect(() => {
+		const id = setInterval(() => setUptimeMs(getUptimeMs()), 1000);
+		return () => clearInterval(id);
+	}, []);
+
+	return <Text>Uptime: {Math.floor(uptimeMs)} ms</Text>;
+}
+```
+
+## API
+
+### `getUptimeMs(): number`
+
+Returns milliseconds since the device booted.
+
+### `getUptimeUs(): number`
+
+Returns microseconds since the device booted.
+
+## Notes
+
+- Android uses `SystemClock.elapsedRealtime()`.
+- iOS is computed from `KERN_BOOTTIME` (via `sysctl`) and the current time.
+- If the native call fails, the module returns `-1`.
 
 
 ## Contributing

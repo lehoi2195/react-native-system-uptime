@@ -1,5 +1,9 @@
 import SystemUptime from './NativeSystemUptime';
 
-export function multiply(a: number, b: number): number {
-  return SystemUptime.multiply(a, b);
+export function getUptimeMs(): number {
+  return SystemUptime.getUptimeMs();
+}
+
+export function getUptimeUs(): number {
+  return SystemUptime.getUptimeUs();
 }

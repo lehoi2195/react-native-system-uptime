@@ -1,5 +1,6 @@
 package com.systemuptime
 
+import android.os.SystemClock
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.module.annotations.ReactModule
 
@@ -11,10 +12,12 @@ class SystemUptimeModule(reactContext: ReactApplicationContext) :
     return NAME
   }
 
-  // Example method
-  // See https://reactnative.dev/docs/native-modules-android
-  override fun multiply(a: Double, b: Double): Double {
-    return a * b
+  override fun getUptimeMs(): Double {
+    return SystemClock.elapsedRealtime().toDouble()
+  }
+
+  override fun getUptimeUs(): Double {
+    return SystemClock.elapsedRealtime().toDouble() * 1000.0
   }
 
   companion object {

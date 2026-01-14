@@ -1,7 +1,7 @@
 {
   "name": "react-native-system-uptime",
   "version": "0.1.0",
-  "description": "get time since the last time the device restartedsince the last time the device restarted",
+  "description": "A React Native TurboModule to get system uptime on iOS and Android devices. Provides methods to retrieve the time since the last restart in milliseconds and microseconds.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
   "exports": {
@@ -42,14 +42,32 @@
   },
   "keywords": [
     "react-native",
+    "react-native-system-uptime",
+    "react-native-time-since-restart",
+    "react-native-time-since-reboot",
+    "react-native-time-since-last-restart",
+    "react-native-time-since-last-reboot",
+    "react-native-device-uptime",
+    "react-native-device-last-restart",
+    "react-native-device-last-reboot",
+    "react native time since restart",
+    "react native time since reboot",
+    "react native time since last restart",
+    "react native time since last reboot",
+    "react-native-module",
+    "react-native-library",
+    "react-native-turbomodule",
     "ios",
-    "android"
+    "android",
+    "system-uptime",
+    "device-uptime",
+    "uptime"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lehoi2195/react-native-system-uptime.git"
   },
-  "author": "Hoi Le Van (BTS-CRM-SmartSales) <hoi.levan1@vib.com.vn> (https://github.com/lehoi2195)",
+  "author": "lehoi2195 (https://github.com/lehoi2195)",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/lehoi2195/react-native-system-uptime/issues"
